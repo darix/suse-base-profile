@@ -108,7 +108,8 @@ class ZyppConfigurator:
       if os.path.exists(uapi_dir):
         uapi_drop_in_file = f"{uapi_dir}/99-salt.conf"
         cleaned_filename = uapi_drop_in_file.replace('.', '_')
-        dropin_content = "\n".join([f"{setting} = {value}" for setting, value in file_settings.items()])
+        lines = ["[main]"] + [f"{setting} = {value}" for setting, value in file_settings.items()]
+        dropin_content = "\n".join(lines) + "\n"
         self.config[cleaned_filename] = {
           "file.managed": [
             {'name': uapi_drop_in_file},
