@@ -88,6 +88,26 @@ def run():
       }
       requires.append('resticprofile_config')
 
+    if "templates" in __pillar__['resticprofile']:
+      names_data = []
+      for template_name, template_data in __pillar__['resticprofile']['templates'].items():
+        template_filename = f"/etc/resticprofile/{template_name}"
+
+        names_data.append({
+          template_filename: [{'contents': template_data}]
+        })
+      config['resticprofile_templates'] = {
+        'file.managed': [
+          {'name': config_filename},
+          {'user': 'root'},
+          {'group': 'root'},
+          {'mode': '0600'},
+          {'require': ['resticprofile_packages'] },
+          {'names': names_data},
+        ]
+      }
+      requires.append('resticprofile_templates')
+
     if "credentials" in __pillar__['resticprofile']:
       minio_client_data = [
         '{',
