@@ -3,7 +3,7 @@
 {%- endif %}
 
 {%- if "config" in pillar.network.resolver %}
-{%-   if len(pillar.network.resolver.config.get("searchlist", [])) > 0 and pillar.get('network:resolver:use_searchlist', True) %}
+{%-   if (pillar.network.resolver.config.get("searchlist", []) | lenght > 0) and pillar.get('network:resolver:use_searchlist', True) %}
 search {{ pillar.network.resolver.config.searchlist | join(' ') }}
 {%- endif %}
 {%- if 'nameservers' in pillar.network.resolver.config %}
